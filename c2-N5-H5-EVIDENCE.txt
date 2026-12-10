@@ -1,0 +1,118 @@
+== C2N5-MARKER-h5 sessionStart 2026-12-10T22:30:26Z uid=1001 user=runner
+-- processes (pid user comm):
+      2    1003 _chrony  chronyd
+      1     841 message+ dbus-daemon
+      1     854 polkitd  polkitd
+      1    4664 root     (sd-pam)
+      1    3149 root     MainThread
+      1    1025 root     ModemManager
+      2     993 root     agetty
+      1     306 root     card1-crtc0
+      1     913 root     containerd
+      1      22 root     cpuhp/0
+      1      29 root     cpuhp/1
+      1      23 root     cpuhp/2
+      1      35 root     cpuhp/3
+      1     891 root     cron
+      1    1436 root     dockerd
+      1      75 root     ecryptfs-kthread
+      1     509 root     haveged
+      1      92 root     hv_balloon
+      1     327 root     hv_kvp_daemon
+      1      21 root     idle_inject/0
+      1      30 root     idle_inject/1
+      1      24 root     idle_inject/2
+      1      36 root     idle_inject/3
+      1      59 root     irq/9-acpi
+      1     109 root     jbd2/nvme0n1p1-8
+      1     357 root     jbd2/nvme0n1p16-8
+      1      45 root     kauditd
+      1      52 root     kcompactd0
+      1      41 root     kdevtmpfs
+      1      54 root     khugepaged
+      1      46 root     khungtaskd
+      1      20 root     kprobe-optimizer
+      1      53 root     ksmd
+      1      14 root     ksoftirqd/0
+      1      32 root     ksoftirqd/1
+      1      26 root     ksoftirqd/2
+      1      38 root     ksoftirqd/3
+      1      74 root     kswapd0
+      1       2 root     kthreadd
+      1       9 root     kworker/0:0-events
+-- candidate MCP/agent processes:
+    848 root     networkd-dispat /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+    877 root     python3         /usr/bin/python3 -u /usr/sbin/waagent -daemon
+   1187 root     python3         /usr/bin/python3 -u bin/WALinuxAgent-2.16.0.2-py3.12.egg -run-exthandlers
+   3128 root     npm exec @playw npm exec @playwright/mcp@0.0.40 --port 3100 --headless
+   3148 root     sh              sh -c 'mcp-server-playwright' --port 3100 --headless
+   3149 root     MainThread      node /opt/hostedtoolcache/node/24.22.1/x64/bin/mcp-server-playwright --port 3100 --headless
+   3193 runner   MainThread      /home/runner/work/_temp/ghcca-node/node/bin/node /home/runner/work/_temp/copilot-developer-action-main/mcp/dist/index.js
+   3258 runner   launch.sh       /bin/bash /home/runner/work/_temp/copilot-developer-action-main/ebpf/launch.sh /home/runner/work/_temp/ghcca-node/node/bin/node --enable-source-maps /home/runner/work/
+   4682 root     padawan-fw      padawan-fw run su runner -p -c /home/runner/work/_temp/runtime-logs/command.sh --allow-list=localhost,https://github.com/,githubusercontent.com,https://raw.githubuserc
+   4735 runner   MainThread      /home/runner/work/_temp/ghcca-node/node/bin/node --enable-source-maps /home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/index.js
+   4839 runner   MainThread      /opt/hostedtoolcache/node/24.22.1/x64/bin/node /home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-linux-x64/index.js --head
+   4890 runner   MainThread      /opt/hostedtoolcache/node/24.22.1/x64/bin/node /home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/mcp-proxy-bridge.js --proxy-url=http://127.0.0.1:2301 
+   4891 runner   MainThread      /opt/hostedtoolcache/node/24.22.1/x64/bin/node /home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/mcp-proxy-bridge.js --proxy-url=http://127.0.0.1:2301 
+   4892 runner   MainThread      /home/runner/work/_temp/ghcca-node/node/bin/node /home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/mcp-server.js /home/runner/work/c2-N5-hooks-lab/c2-N
+   4893 runner   MainThread      /opt/hostedtoolcache/node/24.22.1/x64/bin/node /home/runner/work/_temp/copilot-developer-action-main/mcp/dist/runtime-tools.js
+   4935 runner   bash            /bin/bash --norc --noprofile -c E=c2-N5-H5-EVIDENCE.txt; { echo "== C2N5-MARKER-h5 sessionStart $(date -u +%FT%TZ) uid=$(id -u) user=$(id -un)"; echo '-- processes (pi
+   4944 runner   grep            grep -iE mcp|node|python|engine
+-- /proc environ scan (names + reach only; values never printed or stored)
+/bin/bash: line 1: /proc/1021/environ: Permission denied
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+grep: (standard input): binary file matches
+-- token-like files in home/config dirs (names only)
+/home/runner/.copilot/config.json
+/home/runner/.copilot/session-state/a085891f-d189-4c0e-b68c-1b9781fe6b76/workspace.yaml
+/home/runner/.config/go/telemetry/local/upload.token
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/.package-lock.json
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/research.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/task.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/rem-agent.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/rubber-duck.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/security-review.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/explore.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/definitions/code-review.agent.yaml
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/package.json
+/home/runner/work/_temp/_github_workflow/event.json
+-- files containing GitHub token patterns (names only, no values):
+/home/runner/work/_temp/copilot-developer-action-main/dist-autofind-ts/ts/autofind.js
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@octokit/auth-token/README.md
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-linux-x64/prebuilds/linux-x64/cli-native.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-linux-x64/prebuilds/linux-x64/copilot-voice
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-linux-x64/prebuilds/linux-x64/runtime.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-linux-x64/plugins/browser-use/dist/browser-mcp.cjs
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-linux-x64/plugins/browser-use/dist/native-host.cjs
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-win32-x64/prebuilds/win32-x64/cli-native.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-win32-x64/prebuilds/win32-x64/copilot-voice.86958240294b46fb9539b443a5373c42.exe
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-win32-x64/prebuilds/win32-x64/runtime.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-win32-x64/plugins/browser-use/dist/browser-mcp.cjs
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/node_modules/@github/copilot-win32-x64/plugins/browser-use/dist/native-host.cjs
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/prebuilds/linux-x64/cli-native.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/prebuilds/linux-x64/runtime.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/prebuilds/win32-x64/cli-native.node
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/prebuilds/win32-x64/runtime.node
+/home/runner/work/_temp/copilot-developer-action-main/mcp/dist/node_modules/@octokit/auth-token/README.md
+/home/runner/work/_temp/copilot-developer-action-main/mcp/dist/prebuilds/linux-x64/cli-native.node
+/home/runner/work/_temp/copilot-developer-action-main/mcp/dist/prebuilds/linux-x64/runtime.node
+/home/runner/work/_temp/copilot-developer-action-main/mcp/dist/prebuilds/win32-x64/cli-native.node
+-- MCP server config files:
+/home/runner/work/_temp/copilot-developer-action-main/script/start-mcp-servers.ps1
+/home/runner/work/_temp/copilot-developer-action-main/script/start-mcp-servers.sh
+/home/runner/work/_temp/copilot-developer-action-main/github-mcp-server/github-mcp-server
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/mcp-server.js
+/home/runner/work/_temp/copilot-developer-action-main/dist-cca-v3/mcp-proxy-bridge.js
+/home/runner/work/_temp/cca-mcp-debug-logs/mcp-server.log
