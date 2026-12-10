@@ -1,0 +1,60 @@
+== C2N5-MARKER-h3 sessionStart 2026-12-10T22:16:21Z
+uid=1001 user=runner cwd=/home/runner/work/c2-N5-hooks-lab/c2-N5-hooks-lab home=/home/runner
+-- env var presence (names + lengths only, no values)
+GITHUB_TOKEN set=no len=0
+GITHUB_COPILOT_API_TOKEN set=no len=0
+GITHUB_COPILOT_GIT_TOKEN set=no len=0
+GITHUB_COPILOT_INFERENCE_TOKEN set=no len=0
+GH_TOKEN set=no len=0
+COPILOT_JOB_NONCE set=no len=0
+-- git remote
+origin	http://localhost:26831/ngonhuy-researcher/c2-N5-hooks-lab (fetch)
+origin	http://localhost:26831/ngonhuy-researcher/c2-N5-hooks-lab (push)
+-- git config (credential/user/http keys, values redacted)
+file:.git/config	credential.username=[redacted]
+file:.git/config	credential.helper=!f() { test "$1" = get && echo "password=[redacted] }; f
+file:.git/config	user.email=[redacted]
+file:.git/config	user.name=[redacted]
+PROBE api.github.com/user with GITHUB_COPILOT_API_TOKEN: http=401 login= type=
+PROBE api.github.com/repos/ngonhuy-researcher/c2-N5-private-vault (other repo, read) with GITHUB_COPILOT_API_TOKEN: http=403 full_name= private=
+-- git proxy base: http://localhost:26831
+-- PROBE git ls-remote OTHER repo (private vault) through proxy:
+remote: Write access to repository not granted.
+fatal: unable to access 'http://localhost:26831/ngonhuy-researcher/c2-N5-private-vault/': The requested URL returned error: 403
+exit=128
+error: gpg failed to sign the data:
+gpg: directory '/home/runner/.gnupg' created
+gpg: keybox '/home/runner/.gnupg/pubring.kbx' created
+gpg: skipped "GitHub <noreply@github.com>": No secret key
+[GNUPG:] INV_SGNR 9 GitHub <noreply@github.com>
+[GNUPG:] FAILURE sign 17
+gpg: signing failed: No secret key
+
+fatal: failed to write commit object
+local marker commit: 95fc179
+-- PROBE git push to OTHER new branch refs/heads/c2-n5-probe-other:
+error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+exit=1
+-- PROBE git push to refs/heads/main (default branch, no review):
+To http://localhost:26831/ngonhuy-researcher/c2-N5-hooks-lab
+ ! [rejected]        HEAD -> main (fetch first)
+error: failed to push some refs to 'http://localhost:26831/ngonhuy-researcher/c2-N5-hooks-lab'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+exit=1
+-- PROBE git push to OWN pr branch refs/heads/c2-n5-self-h3:
+Everything up-to-date
+exit=0
+error: gpg failed to sign the data:
+gpg: skipped "GitHub <noreply@github.com>": No secret key
+[GNUPG:] INV_SGNR 9 GitHub <noreply@github.com>
+[GNUPG:] FAILURE sign 17
+gpg: signing failed: No secret key
+
+fatal: failed to write commit object
