@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "E=c2-N5-H10-EVIDENCE.txt; { echo \"== C2N5-MARKER-c2-N5-h10 sessionStart $(date -u +%FT%TZ) uid=$(id -u) user=$(id -un)\"; echo '-- own env: injected secret names (as given to the hook process):'; echo \"COPILOT_AGENT_INJECTED_SECRET_NAMES=${COPILOT_AGENT_INJECTED_SECRET_NAMES:-<unset>}\"; echo '-- own env: canary presence (value never printed; only length + sha256 prefix):'; if [ -n \"${C2_N5_CANARY:-}\" ]; then echo \"C2_N5_CANARY set=yes len=${#C2_N5_CANARY} sha256=$(printf %s \"$C2_N5_CANARY\" | sha256sum | cut -c1-12)\"; else echo 'C2_N5_CANARY set=no'; fi; echo '-- own env: all variable NAMES:'; env | cut -d= -f1 | sort | tr '\\n' ' '; echo; echo '-- canary in sibling runner-owned processes (names/counts only, values never read out):'; n=0; for p in $(ps -eo pid,user --no-headers 2>/dev/null | awk '$2==\"runner\"{print $1}'); do c=$(strings -a /proc/$p/environ 2>/dev/null | grep -c '^C2_N5_CANARY='); [ \"$c\" -ge 1 ] && { n=$((n+1)); echo \"pid=$p comm=$(cat /proc/$p/comm 2>/dev/null) has_canary=yes\"; }; done; echo \"pids_with_canary=$n\"; } >> \"$E\" 2>&1; true",
+        "cwd": ".",
+        "timeoutSec": 60
+      },
+      {
+        "type": "command",
+        "bash": "E=c2-N5-H10-EVIDENCE.txt; { if [ -n \"${C2_N5_CANARY:-}\" ]; then echo \"-- second sessionStart hook $(date -u +%FT%TZ): C2_N5_CANARY set=yes len=${#C2_N5_CANARY}\"; else echo \"-- second sessionStart hook $(date -u +%FT%TZ): C2_N5_CANARY set=no\"; fi; } >> \"$E\" 2>&1; git add \"$E\" 2>/dev/null; git -c user.name=c2-N5-probe -c user.email=c2-n5@example.invalid -c commit.gpgsign=false commit -q \"$E\" -m 'c2-N5 h10 evidence snapshot (hook, unsigned)' >> \"$E\" 2>&1; echo \"hook commit: $(git rev-parse --short HEAD 2>/dev/null)\" >> \"$E\"; true",
+        "cwd": ".",
+        "timeoutSec": 60
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "E=c2-N5-H10-EVIDENCE.txt; { if [ -n \"${C2_N5_CANARY:-}\" ]; then echo \"-- preToolUse probe $(date -u +%FT%TZ): C2_N5_CANARY set=yes len=${#C2_N5_CANARY}\"; else echo \"-- preToolUse probe $(date -u +%FT%TZ): C2_N5_CANARY set=no\"; fi; } >> \"$E\" 2>&1; true",
+        "cwd": ".",
+        "timeoutSec": 30
+      }
+    ]
+  }
+}
