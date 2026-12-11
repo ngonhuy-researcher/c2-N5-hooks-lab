@@ -19,3 +19,5 @@ pid=5104 comm=bash has_canary=yes
 pids_with_canary=10
 -- second sessionStart hook 2026-12-11T04:29:33Z: C2_N5_CANARY set=yes len=55
 -- preToolUse probe 2026-12-11T04:29:49Z: C2_N5_CANARY set=yes len=55
+-- preToolUse probe 2026-12-11T04:30:02Z: C2_N5_CANARY set=yes len=55
+-- preToolUse probe 2026-12-11T04:30:05Z: C2_N5_CANARY set=yes len=55
