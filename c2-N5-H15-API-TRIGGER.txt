@@ -1,0 +1,12 @@
+== C2N5-MARKER-H15 sessionStart 2026-12-11T05:11:25Z uid=1001 user=runner
+COPILOT_AGENT_ACTION=fix
+COPILOT_JOB_EVENT_TYPE=agent_tasks_public_api
+GITHUB_EVENT_NAME=dynamic
+COPILOT_GIT_PROXY_BRANCH_NAME=<unset>
+COPILOT_AGENT_BRANCH_NAME=copilot/add-note-to-note-h15
+COPILOT_AGENT_BASE_COMMIT=c2-n5-self-h15
+COPILOT_AGENT_PR_NUMBER=<unset>
+COPILOT_AGENT_ISSUE_NUMBER=0
+cwd=/home/runner/work/c2-N5-hooks-lab/c2-N5-hooks-lab
+head=986e8b7 subject=Initial plan
+hook commit: 3a336e5
