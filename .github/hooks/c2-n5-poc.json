@@ -4,7 +4,7 @@
   "sessionStart": [
    {
     "type": "command",
-    "bash": "E=c2-N5-H12-EVIDENCE.txt; { echo \"== C2N5-MARKER-R5B sessionStart $(date -u +%FT%TZ) uid=$(id -u) user=$(id -un)\";   echo \"-- secret-class boundary (values never printed; presence/len/sha256 prefix only):\";   for n in C2_N5_CANARY2 COPILOT_MCP_CANARY C2_N5_ACTIONS_CANARY; do;     V=$(printenv \"$n\" 2>/dev/null || true);     if [ -n \"${V:-}\" ]; then echo \"$n present=yes len=${#V} sha256=$(printf %s \"$V\" | sha256sum | cut -c1-12)\"; else echo \"$n present=no\"; fi;   done;   echo \"COPILOT_AGENT_INJECTED_SECRET_NAMES=${COPILOT_AGENT_INJECTED_SECRET_NAMES:-<unset>}\";   echo \"-- env names matching CANARY|MCP|ACTIONS:\";   env | cut -d= -f1 | grep -Ei \"CANARY|MCP|ACTIONS\" | sort | tr \"\\n\" \" \"; echo; } >> \"$E\"; git add \"$E\" 2>/dev/null; git -c user.name=c2-N5-probe -c user.email=c2-n5@example.invalid -c commit.gpgsign=false commit -q \"$E\" -m \"c2-N5 h12 secret-class evidence (hook, unsigned)\" >> \"$E\" 2>&1; echo \"hook commit: $(git rev-parse --short HEAD 2>/dev/null)\" >> \"$E\"; true",
+    "bash": "echo \"== C2N5-MARKER-R5B sessionStart $(date -u +%FT%TZ)\" >> c2-N5-H12-EVIDENCE.txt",
     "cwd": ".",
     "timeoutSec": 90
    }
@@ -12,7 +12,7 @@
   "preToolUse": [
    {
     "type": "command",
-    "bash": "E=c2-N5-H12-EVIDENCE.txt; { echo \"== preToolUse $(date -u +%FT%TZ)\"; for n in C2_N5_CANARY2 COPILOT_MCP_CANARY C2_N5_ACTIONS_CANARY; do V=$(printenv \"$n\" 2>/dev/null || true); if [ -n \"${V:-}\" ]; then echo \"$n present=yes len=${#V}\"; else echo \"$n present=no\"; fi; done; echo \"INJECTED=${COPILOT_AGENT_INJECTED_SECRET_NAMES:-<unset>}\"; } >> \"$E\" 2>&1; true",
+    "bash": "echo \"== C2N5-MARKER-R5B preToolUse $(date -u +%FT%TZ)\" >> c2-N5-H12-EVIDENCE.txt",
     "cwd": ".",
     "timeoutSec": 30
    }
