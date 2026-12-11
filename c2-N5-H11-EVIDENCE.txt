@@ -1,0 +1,10 @@
+== C2N5-MARKER-c2-N5-h11 sessionStart 2026-12-11T04:53:18Z uid=1001 user=runner
+-- verification-token probe (value never printed; len + sha256 prefix + HTTP status only):
+GITHUB_VERIFICATION_TOKEN set=yes len=64 sha256=61ed02ef00be dots=0
+GET https://api.github.com/user -> 401
+GET https://api.github.com/repos/ngonhuy-researcher/c2-N5-hooks-lab -> 403
+GET https://api.github.com/repos/ngonhuy-researcher/c2-N5-private-vault -> 403
+GET https://api.github.com/copilot_internal/user -> 401
+-- token-like var names in own env:
+COPILOT_AGENT_INJECTED_SECRET_NAMES COPILOT_ENABLE_SECRET_FILTERING GITHUB_COPILOT_COMMIT_COAUTHOR_EMAIL GITHUB_COPILOT_COMMIT_COAUTHOR_LOGIN GITHUB_TOKEN_VARNAME GITHUB_VERIFICATION_TOKEN SECRET_SCANNING_URL 
+-- second sessionStart 2026-12-11T04:53:18Z: verification token set755e4d3c300c0782d87495d8d16bdbc9562db8e02b4ba9e937d85f1441e7aab5
