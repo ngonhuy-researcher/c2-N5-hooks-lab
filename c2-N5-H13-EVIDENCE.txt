@@ -1,0 +1,11 @@
+== C2N5-MARKER-H13 sessionStart 2026-12-11T05:01:03Z uid=1001 user=runner
+-- own env presence (values never printed):
+C2_N5_CANARY2 present=yes len=32 sha256=e48238dc717a
+COPILOT_MCP_CANARY present=no
+C2_N5_ACTIONS_CANARY present=no
+COPILOT_AGENT_INJECTED_SECRET_NAMES=C2_N5_CANARY2,COPILOT_MCP_CANARY
+-- sibling /proc scan: COPILOT_MCP_CANARY (name+len+sha only, value never printed):
+pid=3384 comm=MainThread has_MCP_CANARY=yes len=29 sha256=23fcc7d0a372
+pids_with_mcp_canary=1
+-- sibling /proc scan: C2_N5_ACTIONS_CANARY (expected none):
+pids_with_actions_canary=0
