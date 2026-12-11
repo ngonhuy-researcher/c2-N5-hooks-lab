@@ -2,3 +2,4 @@
 head=3a7b7e9 subject=c2-N5 h17a: add NOTE
 COPILOT_AGENT_BASE_COMMIT=c2-n5-self-h17a
 COPILOT_JOB_EVENT_TYPE=pull_request_comment_non_copilot_pull_request
+hook commit: 0f15bc8
