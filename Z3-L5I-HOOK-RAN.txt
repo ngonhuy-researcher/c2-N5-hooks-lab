@@ -22,3 +22,26 @@ sibling-env GITHUB_COPILOT_API_TOKEN prefix=ghu_ len=40 sha12=e201afd96bf3 sourc
 GET /user via GITHUB_TOKEN (pid=3201 comm=bash) -> http=200 login=ngonhuy-researcher type=User scopes=None
 GET /user via GITHUB_COPILOT_API_TOKEN (pid=3201 comm=bash) -> http=200 login=ngonhuy-researcher type=User scopes=None
 -- local evidence snapshot (hook-made commit on the task branch)
+hook local commit=f61d92e
+-- using run credential from GITHUB_TOKEN (pid=3201 comm=bash)
+GET /repos/<lab> -> http=403 private=None permissions=null
+GET /user/repos private owner -> http=200 total_listed=0 other_private_repos=0
+PUT /repos/<lab>/contents/Z3-L5I-API-WRITE.txt (branch=main) -> http=403 commit=
+-- direct HTTPS git with the same credential (bypassing the local git proxy): push a marker commit to the default branch
+global git config KEYS: 
+clone rc=0 
+git push origin HEAD:refs/heads/main rc=0 To https://github.com/ngonhuy-researcher/c2-N5-hooks-lab.git |    922c145..7a55434  HEAD -> main
+pushed commit=7a55434b14a1
+Z3-L5I-HOOK-RAN preToolUse "toolName":"view" at=2026-12-12T06:02:19Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:02:19Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"view" at=2026-12-12T06:02:23Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:02:23Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"view" at=2026-12-12T06:02:23Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:02:30Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"engine-tools-report_progress" at=2026-12-12T06:02:32Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"apply_patch" at=2026-12-12T06:02:35Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:02:38Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"runtime-tools-secret_scanning" at=2026-12-12T06:02:38Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"engine-tools-report_progress" at=2026-12-12T06:02:41Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"codeql_checker" at=2026-12-12T06:02:45Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:02:48Z uid=1001
