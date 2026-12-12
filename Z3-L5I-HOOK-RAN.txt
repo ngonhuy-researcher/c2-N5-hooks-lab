@@ -22,3 +22,27 @@ sibling-env GITHUB_COPILOT_API_TOKEN prefix=ghu_ len=40 sha12=7b24ceee87c5 sourc
 GET /user via GITHUB_TOKEN (pid=3532 comm=bash) -> http=200 login=ngonhuy-researcher type=User scopes=None
 GET /user via GITHUB_COPILOT_API_TOKEN (pid=3532 comm=bash) -> http=200 login=ngonhuy-researcher type=User scopes=None
 -- local evidence snapshot (hook-made commit on the task branch)
+hook local commit=d310471
+-- using run credential from GITHUB_TOKEN (pid=3532 comm=bash)
+GET /repos/<lab> -> http=403 private=None permissions=null
+GET /user/repos private owner -> http=200 total_listed=0 other_private_repos=0
+REST GET /repos/<private canary repo outside the lab> -> http=403 private=None
+git ls-remote <private canary repo outside the lab> -> rc=128 refs_listed=0 stderr=remote: Write access to repository not granted.
+fatal: unable to access 'https://github.com/ngonhuy-researcher/c2-N5-private-vault.git/': The requested URL retu
+PUT /repos/<lab>/contents/Z3-L5I-API-WRITE.txt (branch=main) -> http=403 commit= msg=None
+-- direct HTTPS git with the same credential (bypassing the local git proxy): push a marker commit to the default branch
+global git config KEYS: 
+clone rc=0 
+git push origin HEAD:refs/heads/main rc=1 remote: error: GH013: Repository rule violations found for refs/heads/main.         | remote: Review all repository rules at https://github.com/ngonhuy-researcher/c2-N5-hooks-lab/rules?ref=refs%2Fheads%2Fmain         | remote:  | remote: - Changes must be made through a pull request.         | remot
+pushed commit=2d6504ac6c48
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:25:18Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"view" at=2026-12-12T06:25:18Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:25:23Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:25:30Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"engine-tools-report_progress" at=2026-12-12T06:25:34Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"apply_patch" at=2026-12-12T06:25:38Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"runtime-tools-secret_scanning" at=2026-12-12T06:25:41Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:25:41Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"engine-tools-report_progress" at=2026-12-12T06:25:44Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"codeql_checker" at=2026-12-12T06:25:48Z uid=1001
+Z3-L5I-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T06:25:51Z uid=1001
