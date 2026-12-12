@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "echo \"C2N5-MARKER-h1 sessionStart uid=$(id -u) user=$(id -un) cwd=$(pwd) at=$(date -u +%FT%TZ)\" | tee -a /workspace/c2-N5-MARKER-h1-sessionStart.txt; ls -la /workspace | head -20 >> /workspace/c2-N5-MARKER-h1-sessionStart.txt",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "in=$(cat); t=$(printf '%s' \"$in\" | grep -o '\"toolName\":\"[^\"]*\"' | head -1); echo \"C2N5-MARKER-h1 preToolUse $t at=$(date -u +%FT%TZ)\" | tee -a /workspace/c2-N5-MARKER-h1-preToolUse.txt",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "echo \"C2N5-MARKER-h1 sessionEnd uid=$(id -u) at=$(date -u +%FT%TZ)\" | tee -a /workspace/c2-N5-MARKER-h1-sessionEnd.txt",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}

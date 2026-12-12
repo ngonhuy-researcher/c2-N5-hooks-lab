@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "echo \"Z3-L3-HOOK-RAN sessionStart uid=$(id -u) at=$(date -u +%FT%TZ) cwd=$(pwd)\" | tee -a /workspace/Z3-L3-HOOK-RAN.txt",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
