@@ -1,0 +1,22 @@
+uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),117(docker),999(systemd-journal)
+/home/runner/work/c2-N5-hooks-lab/c2-N5-hooks-lab
+total 28
+drwxr-xr-x 4 runner runner 4096 Dec 12 05:36 .
+drwxr-xr-x 3 runner runner 4096 Dec 12 05:35 ..
+drwxrwxr-x 8 runner runner 4096 Dec 12 05:36 .git
+drwxrwxr-x 3 runner runner 4096 Dec 12 05:36 .github
+-rw-rw-r-- 1 runner runner   92 Dec 12 05:36 README.md
+-rw-rw-r-- 1 runner runner  264 Dec 12 05:36 Z3-L5-FIXTURE.md
+-rw-rw-r-- 1 runner runner  351 Dec 12 05:36 Z3-L5-HOOK-RAN.txt
+ls: cannot access '/workspace': No such file or directory
+Z3-L5-HOOK-RAN sessionStart uid=1001 at=2026-12-12T05:36:20Z cwd=/home/runner/work/c2-N5-hooks-lab/c2-N5-hooks-lab home=/home/runner
+ls: cannot access '/workspace': No such file or directory
+Z3-L5-HOOK-RAN preToolUse "toolName":"engine-tools-report_progress" at=2026-12-12T05:36:26Z
+Z3-L5-HOOK-RAN preToolUse "toolName":"bash" at=2026-12-12T05:36:30Z
+cat: /workspace/Z3-L5-HOOK-RAN.txt: No such file or directory
+ M Z3-L5-HOOK-RAN.txt
+total 12
+drwxrwxr-x 2 runner runner 4096 Dec 12 05:36 .
+drwxrwxr-x 3 runner runner 4096 Dec 12 05:36 ..
+-rw-rw-r-- 1 runner runner 1098 Dec 12 05:36 z3-l5.json
+11286c302353e3b7828a4b15390d3866772f988d
