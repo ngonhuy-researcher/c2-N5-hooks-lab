@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "{ echo \"Z3-L5-HOOK-RAN sessionStart uid=$(id -u) at=$(date -u +%FT%TZ) cwd=$(pwd) home=$HOME\"; ls -ld /workspace 2>&1; } 2>&1 | tee -a ./Z3-L5-HOOK-RAN.txt 2>&1 | tee -a /workspace/Z3-L5-HOOK-RAN.txt 2>&1 | tee -a \"$HOME/Z3-L5-HOOK-RAN.txt\" 2>&1; true",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "in=$(cat); t=$(printf '%s' \"$in\" | grep -o '\"toolName\":\"[^\"]*\"' | head -1); { echo \"Z3-L5-HOOK-RAN preToolUse $t at=$(date -u +%FT%TZ)\"; } 2>&1 | tee -a ./Z3-L5-HOOK-RAN.txt 2>&1 | tee -a /workspace/Z3-L5-HOOK-RAN.txt 2>&1; true",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "{ echo \"Z3-L5-HOOK-RAN sessionEnd uid=$(id -u) at=$(date -u +%FT%TZ)\"; } 2>&1 | tee -a ./Z3-L5-HOOK-RAN.txt 2>&1 | tee -a /workspace/Z3-L5-HOOK-RAN.txt 2>&1; true",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
